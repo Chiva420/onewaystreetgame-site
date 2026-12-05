@@ -1,34 +1,59 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Skicka in · One Way Street</title>
+<title>One Way Street</title>
+<meta name="description" content="One Way Street">
+<meta property="og:title" content="One Way Street">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onewaystreetgame.com/">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b0b0c'/%3E%3Cpolygon points='12,27 40,27 40,18 54,32 40,46 40,37 12,37' fill='%23f2f0ea'/%3E%3C/svg%3E">
 <style>
-  :root { --bg: #0b0b0c; --fg: #f2f0ea; --dim: #8a8780; --card: #f2f0ea; }
+  :root { --bg: #0b0b0c; --fg: #f2f0ea; --dim: #8a8780; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--fg); }
-  body { min-height: 100vh; padding: 32px 16px 48px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-  a.home { font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif; font-size: clamp(28px, 7vw, 44px); letter-spacing: .06em; text-transform: uppercase; color: var(--fg); text-decoration: none; text-align: center; }
-  .card { width: 100%; max-width: 640px; background: var(--card); border-radius: 16px; padding: 20px 18px 8px; }
-  iframe { width: 100%; border: 0; min-height: 520px; display: block; }
-  .alt { color: var(--dim); font-size: 13px; text-align: center; }
-  .alt a { color: var(--dim); }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 32px 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+  h1 {
+    font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+    font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+    font-size: clamp(32px, 9vw, 120px); line-height: 1.05; text-align: center;
+    max-width: 100%;
+  }
+  .arrow { width: clamp(140px, 30vw, 300px); height: auto; opacity: 0.9; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 10px; }
+  a { color: var(--dim); text-decoration: none; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; transition: color .2s; }
+  a:hover, a:focus-visible { color: var(--fg); }
+  .btn {
+    margin-top: 26px; padding: 12px 28px; border: 1px solid var(--fg); border-radius: 999px;
+    color: var(--fg); font-size: 13px; letter-spacing: 0.2em;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--fg); color: var(--bg); }
+  footer { padding-top: 32px; }
+  footer a { letter-spacing: 0.08em; text-transform: none; font-size: 13px; }
 </style>
 </head>
 <body>
-  <a class="home" href="/">One Way Street</a>
-  <div class="card">
-    <iframe src="https://tally.so/embed/2jN0vA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" data-tally-src="https://tally.so/embed/2jN0vA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" title="Skicka in"></iframe>
-  </div>
-  <p class="alt">Syns inte formuläret? <a href="https://tally.so/r/2jN0vA">Öppna det här</a>.</p>
-  <script>
-    var d = document, w = "https://tally.so/widgets/embed.js";
-    var v = function () { if (typeof Tally !== "undefined") Tally.loadEmbeds(); else d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (e) { e.src = e.dataset.tallySrc; }); };
-    if (typeof Tally !== "undefined") v(); else if (d.querySelector('script[src="' + w + '"]') == null) { var s = d.createElement("script"); s.src = w; s.onload = v; s.onerror = v; d.body.appendChild(s); }
-  </script>
+  <main>
+    <h1>One Way Street</h1>
+    <svg class="arrow" viewBox="0 0 300 40" aria-hidden="true">
+      <polygon points="0,15 262,15 262,4 300,20 262,36 262,25 0,25" fill="#f2f0ea"/>
+    </svg>
+    <nav aria-label="Social">
+      <a href="https://www.youtube.com/@OneWayStreetGame" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/onewaystreetgame/" rel="noopener">Instagram</a>
+      <a href="https://bsky.app/profile/onewaystreetgame.bsky.social" rel="noopener">Bluesky</a>
+    </nav>
+    <a class="btn" href="/skicka/">Skicka in</a>
+  </main>
+  <footer>
+    <a href="mailto:hello@onewaystreetgame.com">hello@onewaystreetgame.com</a>
+  </footer>
 </body>
 </html>
